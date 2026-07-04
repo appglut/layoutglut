@@ -1,0 +1,184 @@
+/**
+ * Layoutglut Notification System - Centralized Styles
+ * Handles all notification display styles for both admin and frontend
+ * Version: 1.0.0
+ */
+
+/* ============================================
+   Base Notification Styles
+   ============================================ */
+
+.layoutglut-notification,
+.layoutglut-frontend-notification {
+	position: fixed;
+	min-width: 280px;
+	max-width: 400px;
+	padding: 16px 20px;
+	background: #ffffff;
+	border-radius: 8px;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+	font-size: 14px;
+	line-height: 1.5;
+	z-index: 999999;
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(20px);
+	transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+	word-wrap: break-word;
+	overflow-wrap: break-word;
+}
+
+/* Admin position (bottom-right) - default */
+.layoutglut-notification {
+	bottom: 20px;
+	right: 20px;
+}
+
+/* Frontend position (bottom-right) */
+.layoutglut-frontend-notification {
+	bottom: 30px;
+	right: 30px;
+}
+
+/* Show state */
+.layoutglut-notification.show,
+.layoutglut-frontend-notification.show {
+	opacity: 1;
+	visibility: visible;
+	transform: translateY(0);
+}
+
+/* ============================================
+   Notification Types
+   ============================================ */
+
+/* Success */
+.layoutglut-notification.success,
+.layoutglut-frontend-notification.success,
+.layoutglut-notification-success,
+.layoutglut-frontend-notification-success {
+	background: #4CAF50;
+	color: #ffffff;
+	border-left: 4px solid #388E3C;
+}
+
+/* Error */
+.layoutglut-notification.error,
+.layoutglut-frontend-notification.error,
+.layoutglut-notification-error,
+.layoutglut-frontend-notification-error {
+	background: #ef4444;
+	color: #ffffff;
+	border-left: 4px solid #dc2626;
+}
+
+/* Info */
+.layoutglut-notification.info,
+.layoutglut-frontend-notification.info,
+.layoutglut-notification-info,
+.layoutglut-frontend-notification-info {
+	background: #3b82f6;
+	color: #ffffff;
+	border-left: 4px solid #2563eb;
+}
+
+/* Warning */
+.layoutglut-notification.warning,
+.layoutglut-frontend-notification.warning,
+.layoutglut-notification-warning,
+.layoutglut-frontend-notification-warning {
+	background: #f59e0b;
+	color: #ffffff;
+	border-left: 4px solid #d97706;
+}
+
+/* ============================================
+   Close Button
+   ============================================ */
+
+.layoutglut-notification .close-notification,
+.layoutglut-frontend-notification .close-notification {
+	position: absolute;
+	top: 8px;
+	right: 10px;
+	width: 24px;
+	height: 24px;
+	padding: 0;
+	background: transparent;
+	border: none;
+	cursor: pointer;
+	font-size: 20px;
+	line-height: 1;
+	color: inherit;
+	opacity: 0.6;
+	transition: opacity 0.2s ease;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.layoutglut-notification .close-notification:hover,
+.layoutglut-frontend-notification .close-notification:hover {
+	opacity: 1;
+}
+
+/* ============================================
+   View Cart Link Styling
+   ============================================ */
+
+.layoutglut-notification a,
+.layoutglut-frontend-notification a {
+	display: inline-block;
+	margin-top: 8px;
+	padding: 6px 16px;
+	background: rgba(255, 255, 255, 0.2);
+	border: 1px solid rgba(255, 255, 255, 0.3);
+	border-radius: 4px;
+	color: #ffffff;
+	text-decoration: none;
+	font-size: 13px;
+	font-weight: 500;
+	transition: all 0.2s ease;
+}
+
+/* Center the View cart link within the notification */
+.layoutglut-notification .notification-message:has(a),
+.layoutglut-frontend-notification .notification-message:has(a),
+.layoutglut-notification .notification-message a,
+.layoutglut-frontend-notification .notification-message a {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	text-align: center;
+}
+
+.layoutglut-notification a:hover,
+.layoutglut-frontend-notification a:hover {
+	background: rgba(255, 255, 255, 0.3);
+	border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* ============================================
+   Responsive Styles
+   ============================================ */
+
+@media (max-width: 768px) {
+	.layoutglut-notification,
+	.layoutglut-frontend-notification {
+		left: 10px;
+		right: 10px;
+		min-width: auto;
+		max-width: none;
+		bottom: 10px;
+		top: auto;
+	}
+}
+
+/* ============================================
+   Email Customizer Specific Override
+   ============================================ */
+
+.layoutglut-notification.error {
+	background: #ef4444;
+	color: #ffffff;
+}

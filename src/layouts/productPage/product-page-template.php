@@ -1,0 +1,145 @@
+<?php
+/**
+ * Single Product Template for Layoutglut
+ * Uses WooCommerce hooks to inject content while preserving theme
+ */
+
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+global $layoutglut_custom_layout;
+
+if (empty($layoutglut_custom_layout)) {
+    // No custom layout, load default WooCommerce template
+    wc_get_template('product-page.php');
+    exit;
+}
+
+// Setup hooks before loading the template
+add_action('wp_head', function() {
+    // Add CSS to hide default WooCommerce product content
+    wp_add_inline_style('layoutglut-dynamic-css',
+        '.woocommerce .product,
+        .woocommerce-page .product {
+            display: none !important;
+        }
+        .layoutglut-custom-product-wrapper {
+            display: block !important;
+        }'
+    );
+}, 999);
+
+// Hook before main content to inject our custom content
+add_action('woocommerce_before_main_content', function() {
+    global $layoutglut_custom_layout;
+
+    if (empty($layoutglut_custom_layout)) {
+        return;
+    }
+
+    echo '<div class="layoutglut-custom-product-wrapper">';
+
+    $layout_template = sanitize_text_field( $layoutglut_custom_layout['layout_template'] ?? 'template1' );
+
+    // Security: Validate template class against allowlist
+    $allowed_templates = array( 'template1', 'template2' );
+    if ( ! in_array( $layout_template, $allowed_templates, true ) ) {
+        return;
+    }
+
+    // Free version templates use template-specific file names
+    $template_markup_path = plugin_dir_path(__FILE__) . 'templates/' . $layout_template . '/' . $layout_template . 'Markup.php';
+    $template_style_path = plugin_dir_path(__FILE__) . 'templates/' . $layout_template . '/' . $layout_template . 'Style.php';
+    $markup_class = 'Layoutglut\\layouts\\productPage\\templates\\' . $layout_template . '\\' . $layout_template . 'Markup';
+    $style_class = 'Layoutglut\\layouts\\productPage\\templates\\' . $layout_template . '\\' . $layout_template . 'Style';
+
+    if (file_exists($template_markup_path) && file_exists($template_style_path)) {
+        require_once $template_markup_path;
+        require_once $template_style_path;
+
+        if (class_exists($markup_class) && class_exists($style_class)) {
+            global $layoutglut_layout_settings;
+            $layoutglut_layout_settings = maybe_unserialize($layoutglut_custom_layout['layout_settings']);
+
+            $markup_instance = new $markup_class(array(), false);
+            $style_instance = new $style_class();
+
+            // Add CSS
+            wp_add_inline_style('layoutglut-dynamic-css',
+                '.layoutglut-product-page-container {
+                    width: 100% !important;
+                    max-width: 100% !important;
+                    margin: 0 !important;
+                    padding: 0 20px !important;
+                }
+                .layoutglut-product-page {
+                    width: 100% !important;
+                    max-width: 1240px !important;
+                    margin: 0 auto !important;
+                    padding: 20px !important;
+                }
+                .layoutglut-product-page-container .product-main-wrapper {
+                    display: flex !important;
+                    gap: 40px !important;
+                    margin-bottom: 40px !important;
+                }
+                @media (min-width: 922px) {
+                    .layoutglut-product-page-container .product-gallery-section {
+                        flex: 0 0 50% !important;
+                    }
+                    .layoutglut-product-page-container .product-info-section {
+                        flex: 0 0 50% !important;
+                    }
+                }
+                @media (max-width: 921px) {
+                    .layoutglut-product-page-container .product-main-wrapper {
+                        flex-direction: column !important;
+                    }
+                }'
+            );
+
+            // Generate and output template-specific CSS
+            if (method_exists($style_instance, 'dynamicCss')) {
+                $layout_id = $layoutglut_custom_layout['id'];
+                $dynamic_css = $style_instance->dynamicCss($layout_id);
+                if (!empty($dynamic_css)) {
+                    wp_add_inline_style('layoutglut-dynamic-css', wp_kses($dynamic_css, array()));
+                }
+            }
+
+            // Render template
+            if (method_exists($markup_instance, 'layout_render')) {
+                $template_data = array(
+                    'layout_id' => $layoutglut_custom_layout['id'],
+                    'layout_name' => $layoutglut_custom_layout['layout_name'] ?? '',
+                    'settings' => $layoutglut_layout_settings
+                );
+                $markup_instance->layout_render($template_data);
+            }
+        }
+    }
+
+    echo '</div>';
+
+    // Hide default WooCommerce notices
+    wp_add_inline_style('layoutglut-dynamic-css', '.woocommerce-notices-wrapper { display: none !important; }');
+}, 5);
+
+// Remove default WooCommerce product content
+remove_action('woocommerce_before_product_page_summary', 'woocommerce_show_product_sale_flash', 10);
+remove_action('woocommerce_before_product_page_summary', 'woocommerce_show_product_images', 20);
+remove_action('woocommerce_product_page_summary', 'woocommerce_template_single_title', 5);
+remove_action('woocommerce_product_page_summary', 'woocommerce_template_single_rating', 10);
+remove_action('woocommerce_product_page_summary', 'woocommerce_template_single_price', 10);
+remove_action('woocommerce_product_page_summary', 'woocommerce_template_single_excerpt', 20);
+remove_action('woocommerce_product_page_summary', 'woocommerce_template_single_add_to_cart', 30);
+remove_action('woocommerce_product_page_summary', 'woocommerce_template_single_meta', 40);
+remove_action('woocommerce_product_page_summary', 'woocommerce_template_single_sharing', 50);
+remove_action('woocommerce_after_product_page_summary', 'woocommerce_output_product_data_tabs', 10);
+remove_action('woocommerce_after_product_page_summary', 'woocommerce_upsell_display', 15);
+remove_action('woocommerce_after_product_page_summary', 'woocommerce_output_related_products', 20);
+
+// Load the default WooCommerce template
+// This will load the theme's header/footer through WordPress template system
+wc_get_template('product-page.php');
