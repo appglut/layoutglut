@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pricing card</title>
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1f2937;background:#fff}
+img{max-width:100%;display:block}a{color:inherit;text-decoration:none}h1,h2,h3,h4,p,ul{margin:0}ul{padding:0;list-style:none}
+:root{--accent:#4f46e5;--line:#e5e7eb;--soft:#f6f7fb;--muted:#6b7280}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 24px}
+.crumb{font-size:12px;color:#9ca3af;margin-bottom:10px}
+.stars{color:#f59e0b;letter-spacing:1px}.rating{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.price{font-size:28px;font-weight:800;color:#047857}.price del{font-size:16px;font-weight:400;color:#9ca3af;margin-left:6px}
+.sale{display:inline-block;background:#ef4444;color:#fff;font:700 11px/1 system-ui;padding:5px 10px;border-radius:999px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:600 15px/1 inherit;padding:14px 28px;border-radius:10px;background:var(--accent);color:#fff}
+.btn.ghost{background:#fff;color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}.btn.sm{padding:8px 14px;font-size:13px;border-radius:8px}
+.cart{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.qty{display:inline-flex;border:1px solid #d1d5db;border-radius:10px;overflow:hidden}.qty b{padding:13px 14px;background:#f3f4f6;color:var(--muted);font-weight:400}.qty i{padding:13px 14px;font-style:normal}
+.opts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.opts>span:first-child{font-size:13px;font-weight:600;margin-right:4px}
+.opt{padding:7px 16px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;cursor:pointer}.opt.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,#fff);color:var(--accent);font-weight:600}
+.meta{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.meta b{color:#374151}
+.chip{display:inline-block;min-width:38px;text-align:center;padding:3px 7px;border-radius:5px;color:#fff;font:700 10px/1.4 system-ui}
+.c-pdf{background:#dc2626}.c-doc{background:#2563eb}.c-xls{background:#16a34a}.c-ppt{background:#ea580c}.c-img{background:#7c3aed}.c-txt{background:#64748b}
+.paper{width:min(340px,86%);background:#fff;box-shadow:0 2px 12px rgba(15,23,42,.18);padding:26px 30px;display:flex;flex-direction:column;gap:9px}
+.paper b{height:15px;width:52%;background:#c7cbe0;border-radius:4px;margin-bottom:4px}.paper i{height:7px;background:#e5e7eb;border-radius:4px}.paper i:nth-child(3n){width:84%}.paper i:nth-child(4n){width:66%}
+.viewer{background:#eef0f5;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.vbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 14px;background:var(--soft);border-bottom:1px solid var(--line);font-size:13px;font-weight:600}
+.vbar .tools{display:flex;gap:4px;color:var(--muted);font-weight:400}.vbar .tools span{padding:3px 9px;border-radius:6px;background:#fff;border:1px solid var(--line)}
+.vbody{display:flex;justify-content:center;align-items:flex-start;padding:22px;min-height:320px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line)}.tabs span{padding:10px 18px;color:var(--muted);border:1px solid transparent;border-bottom:0;border-radius:8px 8px 0 0}.tabs .on{color:#111827;font-weight:600;border-color:var(--line);background:#fff;margin-bottom:-1px}
+.tabbody{padding:18px 2px}.tabbody h3{font-size:17px;margin-bottom:6px}.tabbody p{color:#4b5563;margin-bottom:10px}
+.rel-h{font-size:20px;margin:30px 0 14px}.rel{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.rel .c img{aspect-ratio:1;object-fit:cover;border-radius:10px;margin-bottom:8px}.rel .c b{display:block;font-size:14px}.rel .c small{color:#047857;font-weight:700}
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.feat div{display:flex;gap:10px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.feat span{flex:none;width:34px;height:34px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--accent) 12%,#fff);color:var(--accent)}
+.feat b{display:block;font-size:13px}.feat small{display:block;color:var(--muted);font-size:11px;line-height:1.35}
+.files li{display:flex;align-items:center;gap:12px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:8px}
+.files .n{flex:1;min-width:0}.files .n b{display:block;font-size:14px}.files .n small{color:var(--muted);font-size:12px}
+.files .go{font-size:13px;font-weight:600;color:var(--accent);white-space:nowrap}
+.th{display:flex;gap:8px;flex-wrap:wrap}.th>*{width:68px;height:68px;border-radius:10px;border:1px solid var(--line);overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center}
+.th .on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.th img{width:100%;height:100%;object-fit:cover}
+@media(max-width:860px){.rel,.feat{grid-template-columns:repeat(2,1fr)}}
+:root{--accent:#6d28d9}
+body{background:linear-gradient(180deg,#f5f3ff,#fff 420px)}
+.wrap{max-width:1000px}.top{text-align:center;padding:20px 0 26px}.top h1{font-size:34px}.top p{color:var(--muted);margin-top:8px}
+.pc{max-width:520px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:24px;box-shadow:0 30px 70px rgba(79,70,229,.16);padding:34px 32px;position:relative}
+.pc .rb{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;font:700 12px system-ui;padding:6px 16px;border-radius:999px;letter-spacing:.06em}
+.pc .big{text-align:center;margin:8px 0 4px}.pc .big b{font-size:64px;letter-spacing:-.03em}.pc .big del{color:#9ca3af;font-size:22px;margin-left:8px}.pc .big small{display:block;color:var(--muted)}
+.pc ul.ck{display:grid;gap:10px;margin:22px 0;font-size:15px}.pc ul.ck li:before{content:"✓";display:inline-flex;width:20px;height:20px;border-radius:50%;background:color-mix(in srgb,var(--accent) 14%,#fff);color:var(--accent);font-size:12px;font-weight:800;align-items:center;justify-content:center;margin-right:10px}
+.chs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0 20px}.chs span{padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:12px;display:flex;gap:6px;align-items:center}
+.pc .btn{width:100%;padding:17px}.pc .sub{text-align:center;font-size:12px;color:var(--muted);margin-top:12px}
+.tm{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}.tm blockquote{margin:0;padding:18px;border:1px solid var(--line);border-radius:14px;background:#fff;font-size:14px}.tm cite{display:block;margin-top:10px;font-size:12px;color:var(--muted);font-style:normal}
+@media(max-width:800px){.tm{grid-template-columns:1fr}}
+</style><style>.g>*,.cols>*,main,aside,.viewer{min-width:0}@media(max-width:640px){.vbar{flex-wrap:wrap;gap:6px}.vbar .tools{flex-wrap:wrap;gap:8px}.det,.l,.r{min-width:0;max-width:100%}h1{overflow-wrap:anywhere}}</style></head>
+<body>
+<div class="wrap"><div class="top"><div class="crumb">Ebooks · Design</div><h1>The Complete Guide to Product Design</h1><div class="rating" style="justify-content:center;margin-top:8px"><span class="stars">★★★★★</span><span>4.8 (1,247 reviews)</span></div></div>
+<div class="pc"><span class="rb">BEST VALUE</span><div class="big"><b>$29</b><del>$39</del><small>one-time payment</small></div>
+<ul class="ck"><li>12 chapters and 40 worksheets</li><li>Editable DOCX and XLSX templates</li><li>Lifetime updates</li><li>30-day money-back guarantee</li></ul>
+<div class="chs"><span><span class="chip c-pdf">PDF</span> Sample chapter</span><span><span class="chip c-doc">DOCX</span> Workbook</span><span><span class="chip c-xls">XLSX</span> Price list</span><span><span class="chip c-img">PNG</span> Cover</span></div>
+<button class="btn">Get instant access</button><div class="sub">Secure checkout · Preview every file first</div></div>
+<div class="tm"><blockquote>“Clear, practical and beautifully organised.”<cite>Sara · UX lead</cite></blockquote><blockquote>“The workbook alone paid for the book.”<cite>Daniel · Founder</cite></blockquote><blockquote>“I used the templates the same day.”<cite>Priya · Designer</cite></blockquote></div></div>
+</body></html>

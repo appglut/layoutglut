@@ -1,0 +1,17 @@
+# Files that stay in the git repository but are not part of the WordPress.org release.
+# The admin source (assets/src, package.json, package-lock.json, vite.config.js) IS shipped: the admin app in
+# resources/ is compiled, and WordPress.org requires the human-readable source next to it.
+.git
+.gitignore
+.gitattributes
+.claude
+.distignore
+node_modules
+EXTENDING.md
+RELEASING.md
+*.log
+.DS_Store
+
+# Static design prototypes (moved into the plugin demo previews later).
+demo-html
+Implement_note.txt

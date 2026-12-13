@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dark stage</title>
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1f2937;background:#fff}
+img{max-width:100%;display:block}a{color:inherit;text-decoration:none}h1,h2,h3,h4,p,ul{margin:0}ul{padding:0;list-style:none}
+:root{--accent:#4f46e5;--line:#e5e7eb;--soft:#f6f7fb;--muted:#6b7280}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 24px}
+.crumb{font-size:12px;color:#9ca3af;margin-bottom:10px}
+.stars{color:#f59e0b;letter-spacing:1px}.rating{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.price{font-size:28px;font-weight:800;color:#047857}.price del{font-size:16px;font-weight:400;color:#9ca3af;margin-left:6px}
+.sale{display:inline-block;background:#ef4444;color:#fff;font:700 11px/1 system-ui;padding:5px 10px;border-radius:999px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:600 15px/1 inherit;padding:14px 28px;border-radius:10px;background:var(--accent);color:#fff}
+.btn.ghost{background:#fff;color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}.btn.sm{padding:8px 14px;font-size:13px;border-radius:8px}
+.cart{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.qty{display:inline-flex;border:1px solid #d1d5db;border-radius:10px;overflow:hidden}.qty b{padding:13px 14px;background:#f3f4f6;color:var(--muted);font-weight:400}.qty i{padding:13px 14px;font-style:normal}
+.opts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.opts>span:first-child{font-size:13px;font-weight:600;margin-right:4px}
+.opt{padding:7px 16px;border:1px solid #d1d5db;border-radius:8px;font-size:14px;cursor:pointer}.opt.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,#fff);color:var(--accent);font-weight:600}
+.meta{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.meta b{color:#374151}
+.chip{display:inline-block;min-width:38px;text-align:center;padding:3px 7px;border-radius:5px;color:#fff;font:700 10px/1.4 system-ui}
+.c-pdf{background:#dc2626}.c-doc{background:#2563eb}.c-xls{background:#16a34a}.c-ppt{background:#ea580c}.c-img{background:#7c3aed}.c-txt{background:#64748b}
+.paper{width:min(340px,86%);background:#fff;box-shadow:0 2px 12px rgba(15,23,42,.18);padding:26px 30px;display:flex;flex-direction:column;gap:9px}
+.paper b{height:15px;width:52%;background:#c7cbe0;border-radius:4px;margin-bottom:4px}.paper i{height:7px;background:#e5e7eb;border-radius:4px}.paper i:nth-child(3n){width:84%}.paper i:nth-child(4n){width:66%}
+.viewer{background:#eef0f5;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.vbar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 14px;background:var(--soft);border-bottom:1px solid var(--line);font-size:13px;font-weight:600}
+.vbar .tools{display:flex;gap:4px;color:var(--muted);font-weight:400}.vbar .tools span{padding:3px 9px;border-radius:6px;background:#fff;border:1px solid var(--line)}
+.vbody{display:flex;justify-content:center;align-items:flex-start;padding:22px;min-height:320px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line)}.tabs span{padding:10px 18px;color:var(--muted);border:1px solid transparent;border-bottom:0;border-radius:8px 8px 0 0}.tabs .on{color:#111827;font-weight:600;border-color:var(--line);background:#fff;margin-bottom:-1px}
+.tabbody{padding:18px 2px}.tabbody h3{font-size:17px;margin-bottom:6px}.tabbody p{color:#4b5563;margin-bottom:10px}
+.rel-h{font-size:20px;margin:30px 0 14px}.rel{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.rel .c img{aspect-ratio:1;object-fit:cover;border-radius:10px;margin-bottom:8px}.rel .c b{display:block;font-size:14px}.rel .c small{color:#047857;font-weight:700}
+.feat{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.feat div{display:flex;gap:10px;align-items:center;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.feat span{flex:none;width:34px;height:34px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--accent) 12%,#fff);color:var(--accent)}
+.feat b{display:block;font-size:13px}.feat small{display:block;color:var(--muted);font-size:11px;line-height:1.35}
+.files li{display:flex;align-items:center;gap:12px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:#fff;margin-bottom:8px}
+.files .n{flex:1;min-width:0}.files .n b{display:block;font-size:14px}.files .n small{color:var(--muted);font-size:12px}
+.files .go{font-size:13px;font-weight:600;color:var(--accent);white-space:nowrap}
+.th{display:flex;gap:8px;flex-wrap:wrap}.th>*{width:68px;height:68px;border-radius:10px;border:1px solid var(--line);overflow:hidden;background:#fff;display:flex;align-items:center;justify-content:center}
+.th .on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.th img{width:100%;height:100%;object-fit:cover}
+@media(max-width:860px){.rel,.feat{grid-template-columns:repeat(2,1fr)}}
+:root{--accent:#8b5cf6}
+body{background:#0b1120;color:#e5e7eb}:root{--line:#1f2937;--soft:#111827;--muted:#9ca3af}
+.wrap{max-width:1240px}.crumb{color:#6b7280}.g{display:grid;grid-template-columns:7fr 4fr;gap:34px;align-items:start}
+.viewer{background:#0f172a;border-color:#1f2937}.vbar{background:#111827;border-color:#1f2937;color:#e5e7eb}.vbar .tools span{background:#1f2937;border-color:#374151;color:#9ca3af}.vbody{background:radial-gradient(circle at 50% 30%,#1e1b4b,#0b1120);min-height:440px}
+.film{display:flex;gap:10px;margin-top:12px;overflow:auto;padding:10px;background:#000;border-radius:12px}.film>div{flex:none;width:96px;height:68px;border-radius:8px;border:2px solid #1f2937;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#111827}.film .on{border-color:var(--accent)}.film img{width:100%;height:100%;object-fit:cover}
+.cap{display:flex;justify-content:space-between;margin-top:10px;font-size:13px;color:#9ca3af}.cap b{color:#e5e7eb}
+.det h1{font-size:30px;margin:8px 0}.det>*{margin-bottom:16px}.det .price{color:#34d399}.det .price del{color:#6b7280}.det p{color:#9ca3af}
+.qty{border-color:#374151}.qty b{background:#111827;color:#9ca3af}.opt{border-color:#374151;color:#d1d5db}.opt.on{background:#1e1b4b;color:#c7d2fe;border-color:var(--accent)}
+.rv{border:1px solid #1f2937;border-radius:12px;padding:16px;background:#111827;font-size:14px;color:#d1d5db}.rv cite{display:block;margin-top:8px;color:#6b7280;font-size:12px;font-style:normal}
+.tabs{border-color:#1f2937;margin-top:34px}.tabs .on{background:#0b1120;border-color:#1f2937;color:#fff}.tabbody p{color:#9ca3af}.tabbody h3{color:#fff}.meta b{color:#e5e7eb}
+@media(max-width:900px){.g{grid-template-columns:1fr}}
+</style><style>.g>*,.cols>*,main,aside,.viewer{min-width:0}@media(max-width:640px){.vbar{flex-wrap:wrap;gap:6px}.vbar .tools{flex-wrap:wrap;gap:8px}.det,.l,.r{min-width:0;max-width:100%}h1{overflow-wrap:anywhere}}</style><style>@media(max-width:640px){body{overflow-x:clip}}</style></head>
+<body>
+<div class="wrap"><div class="crumb">Home / Ebooks / Design</div><div class="g"><div>
+<div class="viewer"><div class="vbar"><span><span class="chip c-pdf">PDF</span> &nbsp;Sample chapter</span><span class="tools"><span>1 / 12</span><span>Full screen</span><span>Open</span></span></div><div class="vbody"><div class="paper"><b></b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+<div class="film"><div class="on"><span class="chip c-pdf">PDF</span></div><div><span class="chip c-doc">DOCX</span></div><div><span class="chip c-xls">XLSX</span></div><div><img src="../../images/demo-product.svg" alt="" style="filter:hue-rotate(0deg);"></div><div><img src="../../images/demo-product.svg" alt="" style="filter:hue-rotate(70deg);"></div><div><img src="../../images/demo-product.svg" alt="" style="filter:hue-rotate(150deg);"></div></div>
+<div class="cap"><b>Sample chapter</b><span>PDF · 1.2 MB · 1 / 6</span></div></div>
+<div class="det"><h1>The Complete Guide to Product Design</h1><div class="rating"><span class="stars">★★★★★</span><span>4.8 (1,247 reviews)</span></div><div class="price">$29.00 <del>$39.00</del></div><p class="lg-ex">A hands-on guide with chapters, worksheets and templates. Preview the sample chapter, the workbook and the price list before you buy.</p><div class="opts"><span>Format</span><span class="opt on">PDF</span><span class="opt">EPUB</span><span class="opt">Bundle</span></div><div class="cart"><span class="qty"><b>−</b><i>1</i><b>+</b></span><button class="btn">Add to cart</button></div><div class="rv">“Clear, practical and beautifully organised.”<cite>— Sara, UX lead</cite></div><div class="meta"><span>SKU: <b>EB-001</b></span><span>Category: <b>Ebooks</b></span><span>Updated: <b>Nov 2026</b></span></div></div></div>
+<div class="tabs"><span class="on">Description</span><span>Reviews (1,247)</span><span>Shipping</span></div><div class="tabbody"><h3>What you will learn</h3><p>Twelve chapters that take you from the first sketch to a launched product. Every chapter ends with a worksheet, and the bundle adds editable templates you can use on your next project.</p><p>The preview files let you read the first chapter, open the workbook and check the price list before you decide.</p></div></div>
+</body></html>

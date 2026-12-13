@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Demo product">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0e7ff"/><stop offset="1" stop-color="#fce7f3"/></linearGradient>
+    <linearGradient id="cv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <ellipse cx="310" cy="530" rx="150" ry="16" fill="#1e1b4b" opacity=".12"/>
+  <rect x="170" y="70" width="270" height="400" rx="10" fill="#312e81"/>
+  <rect x="182" y="62" width="270" height="400" rx="10" fill="url(#cv)"/>
+  <rect x="182" y="62" width="22" height="400" rx="6" fill="#000" opacity=".15"/>
+  <circle cx="352" cy="170" r="48" fill="#fff" opacity=".18"/>
+  <path d="M330 170l14 14 28-32" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="226" y="270" width="190" height="16" rx="8" fill="#fff"/>
+  <rect x="226" y="298" width="140" height="16" rx="8" fill="#fff" opacity=".8"/>
+  <rect x="226" y="350" width="170" height="8" rx="4" fill="#fff" opacity=".45"/>
+  <rect x="226" y="368" width="150" height="8" rx="4" fill="#fff" opacity=".45"/>
+  <rect x="226" y="386" width="120" height="8" rx="4" fill="#fff" opacity=".45"/>
+</svg>

@@ -1,0 +1,2 @@
+1. Replace Image to File Preview
+2. Free version file preview not working
