@@ -2,10 +2,10 @@
 Contributors: appglut
 Tags: woocommerce, file preview, pdf viewer, document viewer, downloadable products
 Requires at least: 6.2
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 WC requires at least: 7.0
-Stable tag: 3.3.0
+Stable tag: 3.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,7 +28,8 @@ Selling ebooks, templates, worksheets, spreadsheets, sheet music or courses? Lay
 
 **What can be previewed**
 
-* PDF, Word (DOC, DOCX, ODT, RTF), Excel (XLS, XLSX, ODS, CSV), PowerPoint (PPT, PPTX, ODP) and text files — Word (DOCX) and Excel (XLSX, CSV) in the browser; the rest through the Google Docs viewer
+* PDF, Word (DOC, DOCX, ODT, RTF), Excel (XLS, XLSX, ODS, CSV), PowerPoint (PPT, PPTX, ODP) and text files — PDF in the browser's viewer, Word (DOCX), Excel (XLSX, CSV) and text read in the browser; the rest through the Google Docs viewer
+* PDF page limit: show only the first pages of a PDF (Global Settings › Viewer). This limits what the viewer shows; the file itself still reaches the visitor's browser
 * Images, video and audio — with the built-in viewer
 
 **Per product**
@@ -50,12 +51,20 @@ The Google Docs viewer has to download the file from your site, so documents onl
 
 == External services ==
 
-This plugin uses the **Google Docs Viewer** (docs.google.com) to show PDF, Word, Excel, PowerPoint and text files in the free version.
+This plugin uses the **Google Docs Viewer** (docs.google.com) to show Word (DOC, ODT, RTF) and PowerPoint files, the documents the browser cannot read itself. PDF, DOCX, spreadsheet and text previews do not use it.
 
 * What is sent: when a visitor opens such a preview, their browser loads `https://docs.google.com/gview` with the public URL of that preview file. Google then downloads the file from your site to display it. The visitor's browser connects to Google, so Google receives the visitor's IP address and browser details.
 * When: only when a visitor opens a preview of one of those file types. Nothing is sent on page load, and nothing is sent for images, video or audio, which are shown by the browser directly.
 * Files in the protected WooCommerce downloads folder are never sent.
 * Google Terms of Service: https://policies.google.com/terms — Privacy Policy: https://policies.google.com/privacy
+
+If you choose **Microsoft Office viewer** in Global Settings › Viewer, the same files are shown through view.officeapps.live.com instead: the visitor's browser connects to Microsoft, and Microsoft downloads the file from your site to display it. Microsoft Services Agreement: https://www.microsoft.com/en-us/servicesagreement — Privacy Statement: https://privacy.microsoft.com/en-us/privacystatement
+
+== Bundled libraries ==
+
+* [PDF.js](https://github.com/mozilla/pdf.js) (Apache 2.0): draws limited PDF previews. It is loaded only when a page limit is set.
+* [Mammoth](https://github.com/mwilliamson/mammoth.js) (BSD 2-Clause): reads DOCX files.
+* [SheetJS](https://git.sheetjs.com/sheetjs/sheetjs) (Apache 2.0): reads spreadsheets.
 
 == Installation ==
 
@@ -67,7 +76,7 @@ Step-by-step guides: [LayoutGlut documentation](https://www.documentation.appglu
 
 == Frequently Asked Questions ==
 
-= The PDF / Word preview stays blank =
+= The Word / PowerPoint preview stays blank =
 
 The Google Docs viewer cannot reach local sites (localhost, .local, .test) or files behind a login. Check LayoutGlut › Tools › System status. Use a public sample file, or LayoutGlut Pro for on-site rendering.
 
@@ -94,6 +103,9 @@ Previews are added with standard WooCommerce hooks and blocks. If your theme pri
 
 == Upgrade Notice ==
 
+= 3.4.0 =
+New optional PDF page limit. It is off until you set it.
+
 = 3.3.0 =
 Block themes now use LayoutGlut templates for the product, shop, archive and search pages (theme header and footer are kept). Untick them in Global Settings › Advanced › Block themes to keep the theme templates.
 
@@ -116,6 +128,10 @@ Small improvements and new screenshots, icon and banner. No action needed.
 LayoutGlut is now a file preview plugin. The product, shop and archive page layouts of version 1.x are removed; your theme's WooCommerce templates are used again.
 
 == Changelog ==
+
+= 3.4.0 =
+* New: PDF page limit. Show only the first pages of a PDF preview (Global Settings › Viewer). Uses the bundled PDF.js; the "Open in new tab" link is hidden for limited files.
+* Tested with WordPress 7.2.
 
 = 3.3.0 =
 * Block themes: the product page, shop page, category / tag / attribute archives and product search results can use LayoutGlut templates instead of the theme's WooCommerce block templates. The theme header and footer stay; the Page designs, Page Builder and shop / archive card designs now work on block themes.

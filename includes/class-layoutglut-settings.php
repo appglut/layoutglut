@@ -53,6 +53,7 @@ class LayoutGlut_Settings {
 			'file_groups'       => array( 'pdf', 'word', 'excel', 'powerpoint', 'image', 'video', 'audio', 'text' ),
 			'doc_service'       => 'google',
 			'viewer_height'     => 640,
+			'pdf_page_limit'    => 0,
 			'modal_width'       => 1000,
 			'show_size'         => true,
 			'show_icon'         => true,
@@ -339,7 +340,7 @@ class LayoutGlut_Settings {
 								__( 'Preview these file types', 'layoutglut' ),
 								array(
 									'options' => self::opts( LayoutGlut_Files::group_labels() ),
-									'help'    => __( 'PDF, Word, Excel, PowerPoint and text files open in the Google Docs viewer; Pro renders them on your own site instead.', 'layoutglut' ),
+									'help'    => __( 'PDF files open in the browser\'s viewer; DOCX, spreadsheets and text are read in the browser; other documents use an online viewer.', 'layoutglut' ),
 								)
 							),
 						),
@@ -428,6 +429,29 @@ class LayoutGlut_Settings {
 				),
 			),
 		);
+
+		// Free page limit for PDF previews. With LayoutGlut Pro active, its own preview limits apply instead.
+		if ( ! layoutglut_is_pro_enabled() ) {
+			foreach ( $schema as $i => $tab ) {
+				if ( 'viewer' === $tab['key'] ) {
+					$schema[ $i ]['sections'][] = array(
+						'title'  => __( 'PDF page limit', 'layoutglut' ),
+						'fields' => array(
+							$f(
+								'pdf_page_limit',
+								'number',
+								__( 'Show only the first pages of a PDF', 'layoutglut' ),
+								array(
+									'min'  => 0,
+									'max'  => 500,
+									'help' => __( '0 shows the whole file. This limits what the viewer shows: the file itself still reaches the visitor\'s browser, so do not add your paid file as the preview.', 'layoutglut' ),
+								)
+							),
+						),
+					);
+				}
+			}
+		}
 
 		/**
 		 * Global Settings schema. Add-ons add tabs (or sections) here; each field needs a default in

@@ -127,6 +127,116 @@
     load();
   });
 
+  /* ── PDF with a page limit ── */
+
+  // The browser's own PDF viewer cannot stop after a page, so limited previews are drawn with the
+  // bundled PDF.js (loaded only when such a preview is opened).
+  var pdfLib = null;
+  function loadPdfLib() {
+    if (!pdfLib) {
+      var dir = cfg.vendorUrl + 'pdfjs/';
+      var ver = '?ver=' + (cfg.pdfVer || '1');
+      pdfLib = import(dir + 'pdf.min.js' + ver).then(function (lib) {
+        lib.GlobalWorkerOptions.workerSrc = dir + 'pdf.worker.min.js' + ver;
+        return lib;
+      }).catch(function (e) { pdfLib = null; throw e; });
+    }
+    return pdfLib;
+  }
+
+  registerRenderer('pdfpages', function (ctx) {
+    var task = null;
+    var watcher = null;
+    var sizer = null;
+    var closed = false;
+
+    function cleanup() {
+      closed = true;
+      if (watcher) watcher.disconnect();
+      if (sizer) sizer.disconnect();
+      if (task) task.destroy();
+    }
+
+    ctx.viewer.setLoading(true);
+    var data = fetch(ctx.file.url, { credentials: 'same-origin' }).then(function (r) {
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.arrayBuffer();
+    });
+
+    return Promise.all([loadPdfLib(), data]).then(function (loaded) {
+      if (!ctx.viewer.alive()) return cleanup;
+      task = loaded[0].getDocument({ data: loaded[1], isEvalSupported: false, enableXfa: false, useWasm: false, wasmUrl: cfg.vendorUrl + 'pdfjs/' });
+      return task.promise.then(function (pdf) {
+        var total = pdf.numPages;
+        var shown = Math.min(ctx.file.limit || total, total);
+        return pdf.getPage(1).then(function (first) {
+          if (closed || !ctx.viewer.alive()) return cleanup;
+          var size = first.getViewport({ scale: 1 });
+          var boxes = [];
+          ctx.el.classList.add('lg-pdf');
+          ctx.el.setAttribute('tabindex', '0');
+
+          function draw(box) {
+            if (box.lgDrawn) return;
+            box.lgDrawn = true;
+            pdf.getPage(box.lgPage).then(function (page) {
+              if (closed) return null;
+              var base = page.getViewport({ scale: 1 });
+              var ratio = Math.min(window.devicePixelRatio || 1, 2);
+              var view = page.getViewport({ scale: ((box.clientWidth || 600) / base.width) * ratio });
+              var canvas = document.createElement('canvas');
+              canvas.width = Math.floor(view.width);
+              canvas.height = Math.floor(view.height);
+              canvas.setAttribute('role', 'img');
+              canvas.setAttribute('aria-label', String(box.lgPage));
+              box.style.aspectRatio = base.width + ' / ' + base.height;
+              return page.render({ canvasContext: canvas.getContext('2d'), viewport: view, canvas: canvas }).promise.then(function () {
+                box.innerHTML = '';
+                box.appendChild(canvas);
+              });
+            }).catch(function (e) {
+              box.lgDrawn = false;
+              if (!closed) console.error('[LayoutGlut] PDF page ' + box.lgPage, e); // eslint-disable-line no-console
+            });
+          }
+
+          for (var n = 1; n <= shown; n++) {
+            var box = el('div', { class: 'lg-pdf-page' });
+            box.lgPage = n;
+            box.style.aspectRatio = size.width + ' / ' + size.height;
+            ctx.el.appendChild(box);
+            boxes.push(box);
+          }
+
+          watcher = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) { if (entry.isIntersecting) draw(entry.target); });
+          }, { root: ctx.el, rootMargin: '400px 0px' });
+          var watch = function () { boxes.forEach(function (b) { watcher.unobserve(b); watcher.observe(b); }); };
+          watch();
+
+          // Draw again when the pages get clearly wider (full screen, rotated phone), so they stay sharp.
+          var width = boxes[0].clientWidth;
+          if (window.ResizeObserver) {
+            sizer = new ResizeObserver(function () {
+              if (boxes[0].clientWidth > width + 60) {
+                width = boxes[0].clientWidth;
+                boxes.forEach(function (b) { b.lgDrawn = false; });
+                watch();
+              }
+            });
+            sizer.observe(boxes[0]);
+          }
+
+          if (shown < total) {
+            ctx.viewer.after.appendChild(el('p', { class: 'lg-pdf-note', text: (t.firstPages || '%1$d / %2$d').replace('%1$d', shown).replace('%2$d', total) }));
+          }
+          ctx.viewer.setLoading(false);
+          return cleanup;
+        });
+      });
+    });
+  });
+
   /* ── Local renderers: the browser reads the file itself (no third-party service) ── */
 
   var scripts = {};

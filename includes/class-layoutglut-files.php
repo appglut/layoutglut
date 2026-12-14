@@ -378,6 +378,12 @@ class LayoutGlut_Files {
 	public static function payload( array $file, $product ) {
 		$renderer = self::default_renderer( $file['group'], $file['ext'] );
 
+		// "Show only the first pages": PDFs are then drawn page by page. LayoutGlut Pro has its own preview limits.
+		$page_limit = ( 'pdf' === $file['ext'] && ! layoutglut_is_pro_enabled() ) ? (int) LayoutGlut_Settings::get( 'pdf_page_limit', 0 ) : 0;
+		if ( $page_limit > 0 ) {
+			$renderer = 'pdfpages';
+		}
+
 		/**
 		 * Renderer that shows a file. Free renderers: native (browser PDF viewer), google, image, video, audio. LayoutGlut Pro adds
 		 * pdfjs, docx, sheet, text. A renderer with the same name must be registered in the browser
@@ -403,6 +409,11 @@ class LayoutGlut_Files {
 			'open_url' => $public_url,
 			'service'  => (string) LayoutGlut_Settings::get( 'doc_service', 'google' ),
 		);
+
+		if ( 'pdfpages' === $renderer && $page_limit > 0 ) {
+			$payload['limit']    = $page_limit;
+			$payload['open_url'] = ''; // A link to the whole file would undo the limit.
+		}
 
 		/**
 		 * Payload of one file for the viewer. LayoutGlut Pro sets `url` to its signed file URL and adds

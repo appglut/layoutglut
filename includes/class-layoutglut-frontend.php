@@ -147,6 +147,7 @@ class LayoutGlut_Frontend {
 				'showOpenLink' => (bool) $s['show_open_link'],
 				'vendorUrl'    => LAYOUTGLUT_PLUGIN_URL . 'assets/frontend/vendor/',
 				'vendorVer'    => layoutglut_asset_ver( LAYOUTGLUT_PLUGIN_DIR . 'assets/frontend/vendor/xlsx.full.min.js' ),
+				'pdfVer'       => layoutglut_asset_ver( LAYOUTGLUT_PLUGIN_DIR . 'assets/frontend/vendor/pdfjs/pdf.min.js' ),
 				'sitePublic'   => LayoutGlut_Files::site_is_public() ? 'yes' : 'no', // localize turns false into an empty string.
 				'i18n'         => array(
 					'close'       => __( 'Close', 'layoutglut' ),
@@ -164,6 +165,8 @@ class LayoutGlut_Frontend {
 					'previous'    => __( 'Previous file', 'layoutglut' ),
 					'next'        => __( 'Next file', 'layoutglut' ),
 					'all'         => __( 'All', 'layoutglut' ),
+					/* translators: 1: pages shown, 2: pages in the file */
+					'firstPages'  => __( 'This preview shows the first %1$d of %2$d pages.', 'layoutglut' ),
 					'photos'      => __( 'Photos', 'layoutglut' ),
 					'filesTab'    => __( 'Files', 'layoutglut' ),
 				),

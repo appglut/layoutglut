@@ -152,7 +152,7 @@ class LayoutGlut_Admin {
 
 		wp_enqueue_script( 'wp-i18n' );
 		wp_enqueue_script( 'wp-hooks' );
-		wp_enqueue_script( 'layoutglut-admin', $url . 'admin.js', array( 'wp-i18n', 'wp-hooks' ), layoutglut_asset_ver( $build . 'admin.js' ), true );
+		wp_enqueue_script( 'layoutglut-admin', $url . 'admin.js', array( 'react', 'react-dom', 'wp-i18n', 'wp-hooks' ), layoutglut_asset_ver( $build . 'admin.js' ), true );
 		wp_set_script_translations( 'layoutglut-admin', 'layoutglut', LAYOUTGLUT_PLUGIN_DIR . 'languages' );
 		foreach ( (array) glob( $build . 'assets/*.css' ) as $css ) {
 			wp_enqueue_style( 'layoutglut-' . sanitize_key( basename( $css, '.css' ) ), $url . 'assets/' . basename( $css ), array(), layoutglut_asset_ver( $css ) );

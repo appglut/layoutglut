@@ -3,7 +3,7 @@
  * Plugin Name: LayoutGlut - PDF, Doc, Excel, Image and more File preview for WooCommerce
  * Plugin URI:  https://wordpress.org/plugins/layoutglut/
  * Description: Let customers preview product files (PDF, Word, Excel, PowerPoint, images, video and audio) on the product page, shop and archive pages before they buy.
- * Version:     3.3.0
+ * Version:     3.4.0
  * Author:      AppGlut
  * Author URI:  https://appglut.com
  * License:     GPL-2.0-or-later
@@ -19,7 +19,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'LAYOUTGLUT_VERSION', '3.3.0' );
+define( 'LAYOUTGLUT_VERSION', '3.4.0' );
 define( 'LAYOUTGLUT_FILE', __FILE__ );
 define( 'LAYOUTGLUT_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'LAYOUTGLUT_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

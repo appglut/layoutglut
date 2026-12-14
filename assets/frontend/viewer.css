@@ -88,6 +88,11 @@
 .lg-viewer:fullscreen .lg-body { height: auto; max-height: none; flex: 1; }
 .lg-canvas, .lg-render { position: absolute; inset: 0; overflow: auto; }
 .lg-frame { display: block; width: 100%; height: 100%; border: 0; background: #fff; }
+.lg-render.lg-pdf { padding: 14px; box-sizing: border-box; }
+.lg-pdf-page { max-width: 900px; margin: 0 auto 14px; background: #fff; box-shadow: 0 1px 6px rgba(15, 23, 42, .18); overflow: hidden; }
+.lg-pdf-page:last-child { margin-bottom: 0; }
+.lg-pdf-page canvas { display: block; width: 100%; height: 100%; }
+.lg-pdf-note { margin: 0; padding: 10px 14px; font-size: 13px; text-align: center; color: #475569; border-top: 1px solid #e2e8f0; }
 .lg-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 20px; text-align: center; background: rgba(238, 240, 245, .92); color: var(--lg-muted); z-index: 5; }
 .lg-overlay[hidden] { display: none; }
 .lg-overlay p { margin: 0; }
